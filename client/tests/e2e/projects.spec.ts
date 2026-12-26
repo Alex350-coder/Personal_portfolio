@@ -1,18 +1,17 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
+import { countLabel, dataset } from './dataset.ts'
+
 async function blockingViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze()
   return violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help}`)
 }
 
-const FEATURED_TITLES = [
-  'Attack Surface Studio',
-  'Pensiones — SaaS para restaurantes',
-  'Threat Intelligence Dashboard',
-  'Sistema de información hospitalaria',
-  'ElectroShop — microservicios',
-]
+const FEATURED_TITLES = dataset
+  .filter((project) => project.featured !== undefined)
+  .toSorted((a, b) => (a.featured ?? 0) - (b.featured ?? 0))
+  .map((project) => project.title)
 
 test.describe('Projects (home)', () => {
   test('shows the featured projects in order, with safe GitHub links', async ({ page }) => {
@@ -40,7 +39,7 @@ test.describe('Projects (home)', () => {
     await page.goto('/')
     await page.locator('#tecnologias').getByRole('link', { name: /^Rust/ }).click()
     await expect(page).toHaveURL(/\/proyectos\?tec=rust$/)
-    await expect(page.getByRole('status')).toHaveText('1 proyecto')
+    await expect(page.getByRole('status')).toHaveText(countLabel((project) => project.stack.includes('rust')))
   })
 
   test('has no serious or critical axe violations on /', async ({ page }) => {
@@ -66,32 +65,32 @@ test.describe('Projects (index)', () => {
   test('filters by keyboard, updates the URL and the live count, and restores on reload', async ({ page }) => {
     await page.goto('/proyectos')
     const status = page.getByRole('status')
-    await expect(status).toHaveText('13 proyectos')
+    await expect(status).toHaveText(countLabel(() => true))
 
     const seguridad = page.getByRole('button', { name: 'Seguridad', exact: true })
     await seguridad.focus()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/proyectos\?categoria=seguridad$/)
     await expect(seguridad).toHaveAttribute('aria-pressed', 'true')
-    await expect(status).toHaveText('3 proyectos')
+    await expect(status).toHaveText(countLabel((project) => project.category === 'seguridad'))
 
     await page.reload()
     await expect(page.getByRole('button', { name: 'Seguridad', exact: true })).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByRole('status')).toHaveText('3 proyectos')
+    await expect(page.getByRole('status')).toHaveText(countLabel((project) => project.category === 'seguridad'))
   })
 
   test('combines category and technology, then clears everything', async ({ page }) => {
     await page.goto('/proyectos?categoria=seguridad&tec=typescript')
     await expect(page.getByRole('combobox', { name: 'Tecnología' })).toHaveValue('typescript')
-    await expect(page.getByRole('status')).toHaveText('2 proyectos')
+    await expect(page.getByRole('status')).toHaveText(countLabel((project) => project.category === 'seguridad' && project.stack.includes('typescript')))
 
     await page.getByRole('button', { name: 'Limpiar filtros' }).click()
     await expect(page).toHaveURL(/\/proyectos$/)
-    await expect(page.getByRole('status')).toHaveText('13 proyectos')
+    await expect(page.getByRole('status')).toHaveText(countLabel(() => true))
   })
 
   test('shows an empty state when nothing matches', async ({ page }) => {
-    await page.goto('/proyectos?categoria=ia')
+    await page.goto('/proyectos?categoria=ia&tec=nmap')
     await expect(page.getByText('Ningún proyecto coincide con estos filtros')).toBeVisible()
     await expect(page.getByRole('status')).toHaveText('0 proyectos')
   })
