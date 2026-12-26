@@ -9,6 +9,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
 
+# Owner-only panel: never listed by search engines.
+/admin*
+  X-Robots-Tag: noindex, nofollow
+
 # Hashed build output never changes under the same name.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
