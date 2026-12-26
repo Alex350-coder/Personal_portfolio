@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 
 import { AdminHeading } from '@/admin/AdminHeading'
 import { api, toApiError, type ApiError } from '@/admin/api'
@@ -127,7 +127,7 @@ export function ProjectForm({ initial, original, entries, onPublished, onCancel 
           ...control,
           value: draft[name],
           disabled: options.disabled,
-          onChange: (event: { target: { value: string } }) => change({ [name]: event.target.value }),
+          onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => change({ [name]: event.target.value }),
         }
         return options.rows ? <textarea {...props} rows={options.rows} /> : <input {...props} type={options.type ?? 'text'} />
       }}
