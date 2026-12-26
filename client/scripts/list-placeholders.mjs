@@ -13,7 +13,7 @@ function* walk(dir) {
     if (SKIP(entry.name)) continue
     const path = join(dir, entry.name)
     if (entry.isDirectory()) yield* walk(path)
-    else if (/\.(ts|tsx)$/.test(entry.name)) yield path
+    else if (/\.(ts|tsx|json)$/.test(entry.name)) yield path
   }
 }
 

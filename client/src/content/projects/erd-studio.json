@@ -1,0 +1,49 @@
+{
+  "slug": "erd-studio",
+  "order": 9,
+  "title": "ERD Studio",
+  "summary": "Editor de diagramas ER en notación Chen con transformación automática al modelo lógico, autoguardado, deshacer/rehacer y regresión visual.",
+  "category": "herramientas",
+  "status": "completado",
+  "year": 2026,
+  "stack": [
+    "typescript",
+    "playwright"
+  ],
+  "links": {
+    "repo": "https://github.com/Alex350-coder/Conceptual-logic-diagram-generator"
+  },
+  "cover": {
+    "src": "/projects/erd-studio/04-editor-dominio-hotel.jpg",
+    "alt": "Editor conceptual en notación Chen con las entidades Hotel, Habitación, Departamento y Empleado y sus relaciones.",
+    "width": 1600,
+    "height": 1000
+  },
+  "media": [
+    {
+      "src": "/projects/erd-studio/04-editor-dominio-hotel.jpg",
+      "alt": "Editor conceptual en notación Chen con las entidades Hotel, Habitación, Departamento y Empleado y sus relaciones.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "src": "/projects/erd-studio/07-editor-especializacion-isa.jpg",
+      "alt": "Especialización ISA: la entidad Vehículo con los subtipos Auto y Moto.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "src": "/projects/erd-studio/09-editor-modelo-logico.jpg",
+      "alt": "Modelo lógico derivado automáticamente, con tablas y columnas por completar.",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "src": "/projects/erd-studio/03-editor-conceptual-vista-general.jpg",
+      "alt": "Vista general de un diagrama conceptual grande con muchas entidades, atributos y relaciones.",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "problem": "Permite dibujar un modelo conceptual y obtener su modelo lógico de forma automática."
+}

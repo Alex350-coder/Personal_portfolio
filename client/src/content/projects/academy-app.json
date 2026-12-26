@@ -1,0 +1,53 @@
+{
+  "slug": "academy-app",
+  "order": 8,
+  "title": "AcademyApp",
+  "summary": "SaaS académico multi-tenant y multi-rol: Spring Boot 3 (Java 21), Spring Security con JWT y React; documenta su auditoría de seguridad.",
+  "category": "web",
+  "status": "en-desarrollo",
+  "year": 2026,
+  "stack": [
+    "java",
+    "spring-boot",
+    "react",
+    "postgresql",
+    "redis",
+    "docker"
+  ],
+  "links": {
+    "repo": "https://github.com/Alex350-coder/AcademyApp"
+  },
+  "cover": {
+    "src": "/projects/academy-app/01-landing.jpg",
+    "alt": "Página de inicio de AcademyApp con el titular «Gestiona tu institución educativa con datos en tiempo real».",
+    "width": 1600,
+    "height": 1000
+  },
+  "media": [
+    {
+      "src": "/projects/academy-app/01-landing.jpg",
+      "alt": "Página de inicio de AcademyApp con el titular «Gestiona tu institución educativa con datos en tiempo real».",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "src": "/projects/academy-app/10-director-reportes.jpg",
+      "alt": "Panel del director con reportes: alumnos en riesgo y rendimiento por curso.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "src": "/projects/academy-app/11-director-docentes.jpg",
+      "alt": "Lista de docentes de la institución.",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "src": "/projects/academy-app/13-director-cursos.jpg",
+      "alt": "Lista de cursos de la institución.",
+      "width": 1600,
+      "height": 1000
+    }
+  ],
+  "problem": "Proyecto personal para practicar arquitectura hexagonal, multi-tenancy y endurecimiento de seguridad; las limitaciones conocidas están documentadas en el README."
+}

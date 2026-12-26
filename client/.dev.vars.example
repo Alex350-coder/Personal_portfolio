@@ -1,0 +1,7 @@
+# Copy to .dev.vars (ignored by git) to run the admin panel locally with `npm run dev:worker`.
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+# At least 32 random characters: node -e "console.log(crypto.randomBytes(32).toString('hex'))"
+SESSION_SECRET=
+# Local work must not publish to the real site: use a test branch that exists on GitHub.
+GITHUB_BRANCH=admin-test

@@ -1,0 +1,69 @@
+{
+  "slug": "saas-pensiones",
+  "order": 2,
+  "title": "Pensiones — SaaS para restaurantes",
+  "summary": "SaaS de suscripciones de pensiones de comida para restaurantes: monolito modular NestJS, React, Prisma, PostgreSQL, JWT con rotación y chat en tiempo real.",
+  "category": "web",
+  "status": "completado",
+  "year": 2026,
+  "stack": [
+    "nestjs",
+    "react",
+    "vite",
+    "tailwindcss",
+    "shadcn-ui",
+    "typescript",
+    "prisma",
+    "postgresql",
+    "socketio",
+    "playwright"
+  ],
+  "featured": 2,
+  "links": {
+    "repo": "https://github.com/Alex350-coder/SaaS-pensiones"
+  },
+  "cover": {
+    "src": "/projects/saas-pensiones/01-home.jpg",
+    "alt": "Página de inicio de Pensiones con el título «Tu pensión mensual, sin complicaciones» y una tarjeta con el menú del día.",
+    "width": 1568,
+    "height": 686
+  },
+  "media": [
+    {
+      "src": "/projects/saas-pensiones/01-home.jpg",
+      "alt": "Página de inicio de Pensiones con el título «Tu pensión mensual, sin complicaciones» y una tarjeta con el menú del día.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/saas-pensiones/03-restaurant-detail.jpg",
+      "alt": "Detalle de un restaurante con su menú del día y el precio de la pensión mensual.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/saas-pensiones/05-client-dashboard.jpg",
+      "alt": "Panel del cliente con su pensión activa, el progreso del pago y las acciones del día.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/saas-pensiones/08-admin-dashboard.jpg",
+      "alt": "Panel del restaurante con métricas de pensionarios, reservas e ingresos estimados.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/saas-pensiones/10-admin-pensionarios.jpg",
+      "alt": "Listado de pensionarios del restaurante con periodo, precio y estado de cada uno.",
+      "width": 1568,
+      "height": 686
+    }
+  ],
+  "problem": "Gestiona las suscripciones de pensiones de comida de un restaurante: clientes, estados de pago y administración, con acceso por roles.",
+  "highlights": [
+    "~96 % de cobertura en backend",
+    "Refresh tokens JWT con rotación y revocación por familia",
+    "Cookie httpOnly con protección CSRF (double-submit)"
+  ]
+}

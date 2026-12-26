@@ -8,9 +8,11 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "content": "node scripts/prepare-content.mjs",
+    "build": "npm run content && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "dev:worker": "npm run build && wrangler dev",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -53,6 +55,7 @@
     "sharp": "^0.35.5",
     "typescript": "~6.0.2",
     "vite": "^8.3.0",
-    "vitest": "^5.0.3"
+    "vitest": "^5.0.3",
+    "wrangler": "^4.177.0"
   }
 }

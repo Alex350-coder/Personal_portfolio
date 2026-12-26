@@ -1,0 +1,52 @@
+{
+  "slug": "cinemax",
+  "order": 7,
+  "title": "Cinemax",
+  "summary": "Reserva de entradas de cine con selección de asientos, snacks, pago y panel de administración: monorepo NestJS y React.",
+  "category": "web",
+  "status": "completado",
+  "year": 2026,
+  "stack": [
+    "nestjs",
+    "react",
+    "typescript",
+    "zustand",
+    "tanstack-query"
+  ],
+  "links": {
+    "repo": "https://github.com/Alex350-coder/Cinema"
+  },
+  "cover": {
+    "src": "/projects/cinemax/07-seleccion-asientos.jpg",
+    "alt": "Selección de asientos de una sala de cine con el resumen de la reserva.",
+    "width": 1568,
+    "height": 686
+  },
+  "media": [
+    {
+      "src": "/projects/cinemax/07-seleccion-asientos.jpg",
+      "alt": "Selección de asientos de una sala de cine con el resumen de la reserva.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/cinemax/09-seleccion-snacks.jpg",
+      "alt": "Selección de snacks y combos antes del pago.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/cinemax/11-reserva-confirmada.jpg",
+      "alt": "Pantalla de reserva confirmada con el código de la entrada.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/cinemax/13-admin-dashboard.jpg",
+      "alt": "Panel de administración con métricas y reservas recientes.",
+      "width": 1568,
+      "height": 686
+    }
+  ],
+  "problem": "Cubre el flujo de compra de entradas de cine, desde elegir asiento hasta pagar, más un panel de administración."
+}

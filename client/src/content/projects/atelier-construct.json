@@ -1,0 +1,20 @@
+{
+  "slug": "atelier-construct",
+  "order": 10,
+  "title": "Atelier Construct",
+  "summary": "Landing de una constructora guiada por scroll: Next.js, Tailwind v4, GSAP y una secuencia de 240 fotogramas en canvas, con soporte de movimiento reducido.",
+  "category": "web",
+  "status": "completado",
+  "year": 2026,
+  "stack": [
+    "nextjs",
+    "react",
+    "tailwindcss",
+    "gsap",
+    "typescript"
+  ],
+  "links": {
+    "repo": "https://github.com/Alex350-coder/Visual_Project-Construccion"
+  },
+  "problem": "Ejercicio visual de landing guiada por scroll con secuencia de fotogramas en canvas que respeta prefers-reduced-motion."
+}

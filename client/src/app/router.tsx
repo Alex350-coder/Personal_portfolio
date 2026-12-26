@@ -34,6 +34,12 @@ export const routes: RouteObject[] = [
       { path: '*', element: <NotFoundPage /> },
     ],
   },
+  {
+    // Owner-only panel: its own chunk, so visitors never download it.
+    path: '/admin',
+    lazy: async () => ({ Component: (await import('@/admin/AdminPage')).default }),
+    HydrateFallback: () => null,
+  },
   ...devRoutes,
 ]
 

@@ -1,0 +1,21 @@
+{
+  "slug": "health-his",
+  "order": 4,
+  "title": "Sistema de información hospitalaria",
+  "summary": "Sistema de información hospitalaria de escritorio, offline-first, con Tauri 2, React, Rust y SQLite cifrado (SQLCipher).",
+  "category": "software",
+  "status": "completado",
+  "year": 2026,
+  "stack": [
+    "tauri",
+    "rust",
+    "react",
+    "typescript",
+    "sqlite"
+  ],
+  "featured": 4,
+  "links": {
+    "repo": "https://github.com/Alex350-coder/Health_HIS"
+  },
+  "problem": "Gestiona pacientes, historial, camas, programación de quirófano e inventario sin conexión, con la base de datos cifrada en el equipo."
+}

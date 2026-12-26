@@ -1,0 +1,20 @@
+{
+  "slug": "personal-tasks",
+  "order": 11,
+  "title": "Personal Tasks",
+  "summary": "Gestor personal de tareas diarias, de mediano y largo plazo con mapa de calor de rachas: Django REST Framework y React.",
+  "category": "web",
+  "status": "completado",
+  "year": 2026,
+  "stack": [
+    "django",
+    "python",
+    "react",
+    "vite",
+    "javascript"
+  ],
+  "links": {
+    "repo": "https://github.com/Alex350-coder/Personal_tasks_web"
+  },
+  "problem": "Herramienta personal para seguir metas a distintos plazos y visualizar la constancia con un mapa de calor de rachas."
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "rutex-transportes",
+  "order": 6,
+  "title": "Rutex — transporte",
+  "summary": "Reserva de asientos y envío de encomiendas con seguimiento público: backend Django 5 y frontend React 19.",
+  "category": "web",
+  "status": "completado",
+  "year": 2026,
+  "stack": [
+    "django",
+    "python",
+    "react",
+    "typescript",
+    "github-actions"
+  ],
+  "links": {
+    "repo": "https://github.com/Alex350-coder/TransportApp"
+  },
+  "cover": {
+    "src": "/projects/rutex-transportes/01-landing.jpg",
+    "alt": "Página de inicio de RUTEX Transportes con el buscador de viajes y la ilustración de un autobús.",
+    "width": 1440,
+    "height": 900
+  },
+  "media": [
+    {
+      "src": "/projects/rutex-transportes/01-landing.jpg",
+      "alt": "Página de inicio de RUTEX Transportes con el buscador de viajes y la ilustración de un autobús.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/projects/rutex-transportes/02-busqueda-viajes.jpg",
+      "alt": "Resultados de búsqueda de viajes de Lima a Arequipa con horarios y precios.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/projects/rutex-transportes/03-mapa-asientos.jpg",
+      "alt": "Selección de asiento en el mapa del bus junto al resumen del viaje.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/projects/rutex-transportes/05-rastreo.jpg",
+      "alt": "Rastreo público de una encomienda con su línea de estados.",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "problem": "Permite reservar asientos de bus y registrar encomiendas con un código de rastreo consultable públicamente."
+}
