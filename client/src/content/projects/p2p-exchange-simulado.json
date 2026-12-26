@@ -1,0 +1,16 @@
+{
+  "slug": "p2p-exchange-simulado",
+  "order": 12,
+  "title": "Exchange P2P (dinero simulado)",
+  "summary": "Exchange P2P con dinero simulado: ledger de partida doble, matching parcial de órdenes y pruebas de concurrencia.",
+  "category": "software",
+  "status": "en-desarrollo",
+  "year": 2026,
+  "stack": [
+    "typescript"
+  ],
+  "links": {
+    "repo": "https://github.com/Alex350-coder/p2p-exchange-ledger"
+  },
+  "problem": "Ejercicio de ingeniería de sistemas financieros: contabilidad de partida doble, emparejamiento parcial de órdenes y concurrencia, sin dinero real."
+}

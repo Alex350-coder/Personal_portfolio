@@ -1,0 +1,62 @@
+{
+  "slug": "electroshop-microservicios",
+  "order": 5,
+  "title": "ElectroShop — microservicios",
+  "summary": "E-commerce sobre microservicios: frontend React 19 con Vite, servicios NestJS tras un gateway, MySQL y Docker Compose. El pago es simulado.",
+  "category": "web",
+  "status": "completado",
+  "year": 2025,
+  "stack": [
+    "react",
+    "vite",
+    "nestjs",
+    "typescript",
+    "typeorm",
+    "mysql",
+    "docker",
+    "github-actions"
+  ],
+  "featured": 5,
+  "links": {
+    "repo": "https://github.com/Alex350-coder/Ecomerce-microservicios"
+  },
+  "cover": {
+    "src": "/projects/electroshop-microservicios/01-home.jpg",
+    "alt": "Inicio de ElectroShop con el titular «Descubre la Tecnología del Futuro» y el botón de compra.",
+    "width": 1568,
+    "height": 686
+  },
+  "media": [
+    {
+      "src": "/projects/electroshop-microservicios/01-home.jpg",
+      "alt": "Inicio de ElectroShop con el titular «Descubre la Tecnología del Futuro» y el botón de compra.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/electroshop-microservicios/03-catalog.jpg",
+      "alt": "Catálogo de productos con imagen, precio y disponibilidad.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/electroshop-microservicios/04-product-detail.jpg",
+      "alt": "Detalle de un producto con imagen, precio, valoración y características.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/electroshop-microservicios/08-checkout.jpg",
+      "alt": "Pantalla de finalizar compra con los datos de envío y el resumen del pedido.",
+      "width": 1568,
+      "height": 686
+    },
+    {
+      "src": "/projects/electroshop-microservicios/11-order-history.jpg",
+      "alt": "Historial de pedidos con el estado y el total de cada uno.",
+      "width": 1568,
+      "height": 688
+    }
+  ],
+  "problem": "Divide una tienda en línea en servicios independientes (autenticación, usuarios, productos, carrito, pedidos, inventario y pago simulado) detrás de un gateway."
+}

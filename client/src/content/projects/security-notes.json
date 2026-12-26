@@ -1,0 +1,21 @@
+{
+  "slug": "security-notes",
+  "order": 13,
+  "title": "Write-ups y notas de seguridad",
+  "summary": "Write-ups de laboratorios de práctica (DockerLabs, TheHackLabs) y notas de Nmap, Burp Suite, ffuf, Gobuster y SQLmap.",
+  "category": "seguridad",
+  "status": "activo",
+  "year": 2026,
+  "stack": [
+    "nmap",
+    "burp-suite",
+    "ffuf",
+    "gobuster",
+    "sqlmap",
+    "bash"
+  ],
+  "links": {
+    "repo": "https://github.com/Alex350-coder/WritteUps"
+  },
+  "problem": "Registro de práctica en laboratorios de seguridad ofensiva, con guías rápidas de las herramientas usadas."
+}

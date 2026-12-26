@@ -1,0 +1,62 @@
+{
+  "slug": "attack-surface-studio",
+  "order": 1,
+  "title": "Attack Surface Studio",
+  "summary": "Plataforma de grafo de conocimiento para evaluar superficie de ataque: orquesta Nmap, ffuf y Nuclei y normaliza resultados en nodos y aristas.",
+  "category": "seguridad",
+  "status": "completado",
+  "year": 2026,
+  "stack": [
+    "nextjs",
+    "react",
+    "nestjs",
+    "typescript",
+    "drizzle",
+    "bullmq",
+    "redis",
+    "postgresql",
+    "nmap",
+    "ffuf",
+    "nuclei",
+    "docker",
+    "vitest",
+    "playwright"
+  ],
+  "featured": 1,
+  "links": {
+    "repo": "https://github.com/Alex350-coder/Attack-surface-studio"
+  },
+  "cover": {
+    "src": "/projects/attack-surface-studio/01-landing.jpg",
+    "alt": "Página de inicio de Attack Surface Studio sobre fondo oscuro, con el lema «See your attack surface as it actually connects».",
+    "width": 1568,
+    "height": 688
+  },
+  "media": [
+    {
+      "src": "/projects/attack-surface-studio/01-landing.jpg",
+      "alt": "Página de inicio de Attack Surface Studio sobre fondo oscuro, con el lema «See your attack surface as it actually connects».",
+      "width": 1568,
+      "height": 688
+    },
+    {
+      "src": "/projects/attack-surface-studio/13-grafo-nodo.jpg",
+      "alt": "Línea de tiempo de un proyecto con un nodo de dominio del grafo seleccionado y su panel de detalle abierto.",
+      "width": 1536,
+      "height": 674
+    },
+    {
+      "src": "/projects/attack-surface-studio/16-settings-scope.jpg",
+      "alt": "Ajustes del proyecto con la lista de objetivos dentro del alcance y las exclusiones.",
+      "width": 1536,
+      "height": 674
+    },
+    {
+      "src": "/projects/attack-surface-studio/17-report-builder.jpg",
+      "alt": "Constructor de reportes con el título del informe y nodos del grafo seleccionados.",
+      "width": 1536,
+      "height": 674
+    }
+  ],
+  "problem": "Unifica la salida de varias herramientas de reconocimiento en un grafo y valida que el objetivo esté dentro del alcance antes de ejecutar nada."
+}
