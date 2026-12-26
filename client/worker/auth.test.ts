@@ -84,9 +84,11 @@ describe('login', () => {
     }
   })
 
-  it('logs out by clearing the cookie', async () => {
+  it('logs out by clearing the cookie and revoking the token', async () => {
+    const github = fakeGitHub()
     const response = await call('/api/auth/logout', { method: 'POST' })
     expect(response.headers.get('Set-Cookie')).toMatch(/^__Host-admin=; .*Max-Age=0/)
+    expect(github.revoked).toEqual(['user-token'])
   })
 })
 
@@ -102,6 +104,8 @@ describe('access control', () => {
     const response = await call(path, { method, signedIn: false, ...(method === 'GET' ? {} : { body: {} }) })
     expect(response.status).toBe(401)
     expect(response.headers.get('Cache-Control')).toBe('no-store')
+    // A cross-site navigation arrives without the cookie and must not clear it.
+    expect(response.headers.get('Set-Cookie')).toBeNull()
   })
 
   it.each(['https://evil.example', undefined])('rejects writes with Origin %s', async (origin) => {

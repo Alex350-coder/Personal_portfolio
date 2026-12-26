@@ -70,6 +70,7 @@ describe('create', () => {
   it.each([
     ['not an image', btoa('<svg onload=alert(1)>')],
     ['not base64', '%%%%'],
+    ['cut short', jpegBase64(800, 400).slice(0, -4)],
     ['too wide', jpegBase64(1601, 10)],
     ['too heavy', 'A'.repeat(560 * 1024)],
   ])('rejects an upload that is %s', async (_name, data) => {

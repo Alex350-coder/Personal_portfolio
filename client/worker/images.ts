@@ -7,6 +7,11 @@ const HEADER_CHARS = 16 * 1024
 const BASE64 = /^[A-Za-z0-9+/]+={0,2}$/
 const HASH_CHARS = 8
 
+/** The end-of-image marker is missing when a file was cut short; such a file would break the build. */
+function isComplete(data: string): boolean {
+  return atob(data.slice(-8)).endsWith('\xff\xd9')
+}
+
 /** Width and height from the start-of-frame segment; undefined when the bytes are not a JPEG. */
 export function jpegSize(bytes: Uint8Array): { width: number; height: number } | undefined {
   if (bytes[0] !== 0xff || bytes[1] !== 0xd8) return undefined
@@ -55,7 +60,7 @@ export async function prepareUpload({ name, data }: ImageUpload): Promise<Prepar
   if (data.length % 4 !== 0 || !BASE64.test(data)) throw invalid('no se recibió bien')
 
   const size = jpegSize(Uint8Array.from(atob(data.slice(0, HEADER_CHARS)), (char) => char.charCodeAt(0)))
-  if (!size || size.width === 0 || size.height === 0) throw invalid('no es un JPEG válido')
+  if (!size || size.width === 0 || size.height === 0 || !isComplete(data)) throw invalid('no es un JPEG válido')
   if (size.width > MAX_IMAGE_WIDTH) throw invalid(`supera los ${MAX_IMAGE_WIDTH} px de ancho`)
   return { file: `${safeName(name)}-${await shortHash(data)}.jpg`, data, ...size }
 }

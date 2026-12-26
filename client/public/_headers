@@ -1,8 +1,9 @@
 # Cloudflare Pages / Netlify host headers (copied from public/ to the site root).
-# Content-Security-Policy is intentionally absent until it is verified against the
-# production build (inline styles, WebGL canvas, self-hosted fonts); see docs/Security.md.
+# The CSP limits scripts, the part that protects the admin session; styles and images are not limited
+# (inline styles, remote project images). Adding an inline or third-party script needs a change here.
 
 /*
+  Content-Security-Policy: script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

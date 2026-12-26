@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-estricto-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-559%20unitarios%20·%2073%20e2e-3fe0c5)
+![Tests](https://img.shields.io/badge/tests-560%20unitarios%20·%2073%20e2e-3fe0c5)
 ![WCAG](https://img.shields.io/badge/accesibilidad-WCAG%202.2%20AA-3fe0c5)
 
 ![Hero del portafolio: nebulosa de puntos semitono en verde azulado](.github/readme/hero.jpg)
@@ -109,7 +109,7 @@ Es una puerta de calidad, no un retoque final (objetivo WCAG 2.2 AA):
 - El CV solo admite rutas `/cv/<archivo>.pdf` del propio sitio.
 - La dirección de correo se ensambla en tiempo de ejecución (no aparece como texto plano en el código) para dificultar la recolección trivial; es pública por decisión propia.
 - Sin analíticas ni scripts de terceros; las fuentes se sirven desde el propio sitio.
-- Las cabeceras básicas (`nosniff`, anti-iframe, política de referrer y permisos) viven en `client/public/_headers`; la CSP se añade en la Fase 6 tras verificarla contra el build de producción.
+- Las cabeceras básicas (`nosniff`, anti-iframe, política de referrer y permisos) viven en `client/public/_headers`, junto con una CSP que solo permite scripts del propio sitio.
 
 ## Panel de administración
 
@@ -162,7 +162,7 @@ npm run dev
 
 | | |
 |---|---|
-| Pruebas unitarias y de componentes | 559 en 70 archivos, cobertura de ~98 % (sin el Hero WebGL, cubierto por un test e2e) |
+| Pruebas unitarias y de componentes | 560 en 70 archivos, cobertura de ~98 % (sin el Hero WebGL, cubierto por un test e2e) |
 | Pruebas e2e | 73 en Chromium: navegación, Hero, proyectos, detalle, contacto, panel, accesibilidad |
 | Lighthouse (build de producción, página de detalle, Fase 4) | Escritorio: rendimiento 100, accesibilidad 100, buenas prácticas 100 · Móvil: rendimiento 97 |
 | JavaScript inicial | ~141 KB comprimido; el reparto por rutas llega en la Fase 6 |

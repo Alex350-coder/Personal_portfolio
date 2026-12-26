@@ -32,9 +32,9 @@ export const demo: StoredProject = {
   problem: 'Problema',
 }
 
-/** Smallest header `jpegSize` understands: SOI + SOF0. */
+/** Smallest header `jpegSize` understands: SOI + SOF0, then EOI. */
 export function jpegBase64(width: number, height: number): string {
-  const bytes = [0xff, 0xd8, 0xff, 0xc0, 0, 17, 8, height >> 8, height & 255, width >> 8, width & 255, 3, 0, 0, 0, 0, 0, 0]
+  const bytes = [0xff, 0xd8, 0xff, 0xc0, 0, 17, 8, height >> 8, height & 255, width >> 8, width & 255, 3, 0, 0, 0, 0, 0, 0, 0xff, 0xd9]
   return btoa(String.fromCharCode(...bytes))
 }
 
@@ -47,6 +47,7 @@ export interface FakeGitHub {
   failure?: Response
   repos: Record<string, unknown>[]
   repo: Record<string, unknown> | null
+  revoked: string[]
   commits: { head: string; headline: string; branch: string; changes: FileChanges }[]
 }
 
@@ -58,6 +59,7 @@ export function fakeGitHub(overrides: Partial<FakeGitHub> = {}): FakeGitHub {
     tokenResponse: { access_token: 'user-token', expires_in: 28800 },
     repos: [],
     repo: null,
+    revoked: [],
     commits: [],
     ...overrides,
   }
@@ -98,6 +100,10 @@ export function fakeGitHub(overrides: Partial<FakeGitHub> = {}): FakeGitHub {
   vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
     if (url === 'https://github.com/login/oauth/access_token') return Response.json(github.tokenResponse)
     if (url === 'https://api.github.com/user') return Response.json({ id: github.userId, login: 'Alex350-coder' })
+    if (url === 'https://api.github.com/applications/client/token') {
+      github.revoked.push((JSON.parse(String(init.body)) as { access_token: string }).access_token)
+      return new Response(null, { status: 204 })
+    }
     if (url !== 'https://api.github.com/graphql') throw new Error(`Unexpected request: ${url}`)
     if (github.failure) return github.failure
     const { query, variables } = JSON.parse(String(init.body)) as { query: string; variables: Record<string, never> }

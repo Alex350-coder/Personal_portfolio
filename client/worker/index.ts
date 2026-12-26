@@ -1,6 +1,6 @@
 import { MAX_IMAGE_BYTES, MAX_UPLOADS, type ProjectEntry, type RepoSummary, type SessionInfo } from '@/admin/contract'
 
-import { clearedSession, finishLogin, requireSession, startLogin, type Session } from './auth'
+import { clearedSession, endSession, finishLogin, hasSessionCookie, requireSession, startLogin, type Session } from './auth'
 import { readEnv, type Env } from './env'
 import { createGraphQl, listRepos, readRepo, readSnapshot } from './github'
 import { assertSameOrigin, errorResponse, HttpError, json, readJson } from './http'
@@ -76,6 +76,7 @@ async function handle(request: Request, source: Partial<Env>): Promise<Response>
   if (request.method === 'GET' && pathname === '/api/auth/login') return startLogin(request, env)
   if (request.method === 'GET' && pathname === '/api/auth/callback') return finishLogin(request, env)
   if (request.method === 'POST' && pathname === '/api/auth/logout') {
+    await endSession(request, env)
     return json({ ok: true }, { headers: { 'Set-Cookie': clearedSession() } })
   }
 
@@ -92,7 +93,7 @@ export default {
       return await handle(request, env)
     } catch (error) {
       if (error instanceof HttpError) {
-        return errorResponse(error, error.code === 'unauthorized' ? { 'Set-Cookie': clearedSession() } : undefined)
+        return errorResponse(error, error.code === 'unauthorized' && hasSessionCookie(request) ? { 'Set-Cookie': clearedSession() } : undefined)
       }
       console.error('Unexpected error', error)
       return errorResponse(new HttpError('internal', 'Error inesperado en el servidor'))

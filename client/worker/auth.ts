@@ -19,6 +19,9 @@ const callbackUrl = (request: Request) => `${new URL(request.url).origin}/api/au
 
 export const clearedSession = () => cookie(SESSION_COOKIE, '', 0, 'Strict')
 
+/** False on cross-site navigations (SameSite=Strict): those must not be able to sign the owner out. */
+export const hasSessionCookie = (request: Request) => readCookie(request, SESSION_COOKIE) !== undefined
+
 export async function startLogin(request: Request, env: Env): Promise<Response> {
   const state = randomToken()
   const verifier = randomToken()
@@ -89,6 +92,24 @@ export async function finishLogin(request: Request, env: Env): Promise<Response>
     if (error instanceof HttpError) return fail('login')
     throw error
   }
+}
+
+/** Ends the session here and in GitHub, so a copied cookie stops working too. */
+export async function endSession(request: Request, env: Env): Promise<void> {
+  const data = await unseal(readCookie(request, SESSION_COOKIE), env.SESSION_SECRET, 'session')
+  if (typeof data?.token !== 'string') return
+  const response = await fetch(`https://api.github.com/applications/${env.GITHUB_CLIENT_ID}/token`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Basic ${btoa(`${env.GITHUB_CLIENT_ID}:${env.GITHUB_CLIENT_SECRET}`)}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'portfolio-admin',
+    },
+    body: JSON.stringify({ access_token: data.token }),
+  })
+  // 404/422: the token had already expired. The browser session ends in any case.
+  if (!response.ok) console.error('GitHub token revocation failed', response.status)
 }
 
 export async function requireSession(request: Request, env: Env): Promise<Session> {
