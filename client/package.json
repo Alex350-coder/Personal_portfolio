@@ -12,6 +12,7 @@
     "build": "npm run content && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "dev:worker": "npm run build && wrangler dev",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

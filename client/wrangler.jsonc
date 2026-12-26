@@ -1,11 +1,25 @@
 {
-  // Cloudflare Workers static assets: serves the Vite build (client/dist).
+  // Cloudflare Workers: serves the Vite build (client/dist) and the admin API (client/worker).
   // `name` must match the Workers project created in the Cloudflare dashboard.
   "name": "personal-portfolio",
   "compatibility_date": "2026-09-01",
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
     // Unknown paths get index.html so React Router renders the route (and its own 404).
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    // Only the API runs code; pages and files are served as static assets.
+    "run_worker_first": ["/api/*"]
+  },
+  // Public values. The secrets (GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, SESSION_SECRET) are set in
+  // Cloudflare, or in `.dev.vars` for local work; see README, "Panel de administración".
+  "vars": {
+    "GITHUB_OWNER": "Alex350-coder",
+    // Numeric GitHub user id: the only account allowed in. Unlike the login, it can never be reused.
+    "GITHUB_OWNER_ID": "174720192",
+    "GITHUB_REPO": "Personal_portfolio",
+    "GITHUB_BRANCH": "main"
+  },
+  // Keeps variables added in the dashboard when a deploy runs.
+  "keep_vars": true
 }
