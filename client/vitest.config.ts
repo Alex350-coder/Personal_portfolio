@@ -10,7 +10,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'worker/**/*.test.ts', 'scripts/**/*.test.mjs'],
     css: false,
     restoreMocks: true,
     // axe on whole pages takes ~6 s when the machine is busy (full suite / coverage run).
@@ -18,7 +18,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text-summary', 'html'],
-      include: ['src/**/*.{ts,tsx}'],
+      include: ['src/**/*.{ts,tsx}', 'worker/**/*.ts'],
       exclude: [
         // WebGL2 shader pipeline: jsdom has no WebGL context. Covered by the
         // Playwright smoke test (canvas present, no console errors) instead.
@@ -28,6 +28,7 @@ export default defineConfig({
         'src/test/**',
         'src/**/*.d.ts',
         'src/**/*.test.{ts,tsx}',
+        'worker/**/*.test.ts',
       ],
       thresholds: { lines: 80, branches: 80, functions: 80, statements: 80 },
     },

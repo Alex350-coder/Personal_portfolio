@@ -1,4 +1,5 @@
-// Dev-time image pipeline (Phase 4, P4-T08). Not part of the production build.
+// Dev-time image pipeline (Phase 4, P4-T08) for screenshots added by hand; /admin uploads go through
+// prepare-content.mjs instead, which reuses the helpers below.
 //
 //   npm run images -- <project-slug> <source-dir>
 //
@@ -6,7 +7,7 @@
 //   <name>.jpg                 fallback <img src>, at most MAX_WIDTH wide
 //   <name>-<w>.avif / .webp    derivatives listed by src/lib/media.ts (keep WIDTHS identical)
 // Fails (exit 1) when an output exceeds MAX_BYTES, and prints the `media` entries to paste into
-// src/data/projects.ts. Alt text is never guessed: it prints a [[PLACEHOLDER: alt text]] marker that
+// src/content/projects/<slug>.json. Alt text is never guessed: it prints a [[PLACEHOLDER: alt text]] marker that
 // the schema and the Phase 6 placeholder gate reject until a human writes the real description.
 import { mkdirSync, readdirSync, statSync } from 'node:fs'
 import { basename, extname, join, resolve } from 'node:path'
@@ -29,6 +30,16 @@ function outputName(file) {
   return basename(file, extname(file)).toLowerCase().replace(/[^a-z0-9]+/g, '-')
 }
 
+const ENCODE = {
+  avif: (image) => image.avif({ quality: 55 }),
+  webp: (image) => image.webp({ quality: 78 }),
+}
+
+/** One resized derivative; also used by prepare-content.mjs at build time. */
+export function writeDerivative(file, width, format, output) {
+  return ENCODE[format](sharp(file).resize({ width })).toFile(output)
+}
+
 async function convert(file, outDir) {
   const name = outputName(file)
   const meta = await sharp(file).metadata()
@@ -40,9 +51,9 @@ async function convert(file, outDir) {
   outputs.push(await sharp(file).resize({ width }).jpeg({ quality: 82, mozjpeg: true }).toFile(fallback))
 
   for (const target of widthsFor(width)) {
-    const resized = () => sharp(file).resize({ width: target })
-    outputs.push(await resized().avif({ quality: 55 }).toFile(join(outDir, `${name}-${target}.avif`)))
-    outputs.push(await resized().webp({ quality: 78 }).toFile(join(outDir, `${name}-${target}.webp`)))
+    for (const format of ['avif', 'webp']) {
+      outputs.push(await writeDerivative(file, target, format, join(outDir, `${name}-${target}.${format}`)))
+    }
   }
 
   const oversized = outputs.filter((out) => out.size > MAX_BYTES)
