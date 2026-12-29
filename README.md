@@ -15,7 +15,7 @@
 
 </div>
 
-> **Demo:** [personal-portfolio.ander-aguirre.workers.dev](https://personal-portfolio.ander-aguirre.workers.dev), desplegado en Cloudflare Workers con cada fusión a `main`. También se ejecuta en local, ver [Puesta en marcha](#puesta-en-marcha).
+> **Demo:** [personal-portfolio.ander-aguirre.workers.dev](https://personal-portfolio.ander-aguirre.workers.dev), desplegado en Cloudflare Workers con cada cambio en `main`. También se ejecuta en local, ver [Puesta en marcha](#puesta-en-marcha).
 
 ## Qué es
 
@@ -119,19 +119,39 @@ Es una puerta de calidad, no un retoque final (objetivo WCAG 2.2 AA):
 - El token de GitHub va en una cookie cifrada e inaccesible para JavaScript, dura 8 horas y solo puede escribir en este repositorio.
 - Ocultar un proyecto lo quita de la web, pero su archivo sigue en este repositorio público.
 
+### Uso
+
+1. Entrar en `/admin` con GitHub.
+2. **Añadir proyecto**, elegir un repositorio y completar lo que GitHub no sabe: el problema que resuelve, la categoría, el estado y la descripción de cada captura. La vista previa muestra la tarjeta real.
+3. **Publicar**. La web cambia cuando Cloudflare termina el despliegue.
+
+Un proyecto nuevo aparece el primero en `/proyectos`. La portada tiene 5 posiciones: para usar una ocupada hay que liberarla antes editando ese proyecto. Las tecnologías salen de `client/src/data/technologies.ts`; añadir una nueva sí requiere código. Como el panel crea commits en `main`, conviene hacer `git pull` antes de trabajar en local.
+
 ### Configuración (una sola vez)
 
-1. En GitHub: **Settings → Developer settings → GitHub Apps → New GitHub App**.
-   - **Callback URL:** `https://personal-portfolio.ander-aguirre.workers.dev/api/auth/callback`
+1. En GitHub: **Settings → Developer settings → GitHub Apps → New GitHub App** (no *OAuth App*: no permite limitar el acceso a un repositorio).
+   - **Redirect URL** (la documentación de GitHub la llama *Callback URL*): `https://personal-portfolio.ander-aguirre.workers.dev/api/auth/callback`
    - **Expire user authorization tokens:** activado · **Webhook → Active:** desactivado.
    - **Repository permissions → Contents:** *Read and write*. Ningún otro permiso.
    - **Where can this GitHub App be installed?** *Only on this account*.
-2. En la app creada: copiar el **Client ID**, generar un **client secret** e instalarla con **Install App → Only select repositories → `Personal_portfolio`**.
-3. En Cloudflare, con esta versión ya desplegada: **Workers & Pages → personal-portfolio → Settings → Variables and Secrets**, tres variables de tipo *Secret*: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` y `SESSION_SECRET` (32 caracteres aleatorios o más).
+2. En la app creada, copiar el **Client ID** y generar un **client secret** (solo se muestra una vez). La *private key* no se usa.
+3. **Install App** → elegir la cuenta → **Only select repositories** → `Personal_portfolio`.
+4. En Cloudflare, con el Worker ya desplegado: **Workers & Pages → personal-portfolio → Settings → Variables and Secrets → Add**. Son tres variables de tipo *Secret* y se guardan con **Deploy**:
+   - `GITHUB_CLIENT_ID` y `GITHUB_CLIENT_SECRET`: los valores del paso 2.
+   - `SESSION_SECRET`: al menos 32 caracteres aleatorios, por ejemplo `node -e "console.log(crypto.randomBytes(32).toString('hex'))"`.
+
+### Si algo falla
+
+| Mensaje | Qué revisar |
+|---|---|
+| «Falta configurar: …» | Los secretos que nombra el mensaje no están en Cloudflare |
+| GitHub avisa de que `redirect_uri` no coincide | La *Redirect URL* de la app debe ser exactamente la del paso 1 |
+| «La GitHub App no puede escribir en el repositorio» | La app debe estar instalada en `Personal_portfolio` con *Contents: Read and write* |
+| Se publicó, pero la web no cambia | El despliegue en Cloudflare: si falla, sigue en línea la versión anterior |
 
 ### En local
 
-Copiar `client/.dev.vars.example` a `client/.dev.vars`, añadir `http://localhost:8787/api/auth/callback` como segunda *Callback URL* y ejecutar `npm run dev:worker`. Con `GITHUB_BRANCH` se publica en una rama de prueba en vez de en `main`.
+Copiar `client/.dev.vars.example` a `client/.dev.vars`, añadir `http://localhost:8787/api/auth/callback` como segunda *Redirect URL* y ejecutar `npm run dev:worker`. Con `GITHUB_BRANCH` se publica en una rama de prueba en vez de en `main`.
 
 ## Puesta en marcha
 
@@ -165,7 +185,7 @@ npm run dev
 | Pruebas unitarias y de componentes | 560 en 70 archivos, cobertura de ~98 % (sin el Hero WebGL, cubierto por un test e2e) |
 | Pruebas e2e | 73 en Chromium: navegación, Hero, proyectos, detalle, contacto, panel, accesibilidad |
 | Lighthouse (build de producción, página de detalle, Fase 4) | Escritorio: rendimiento 100, accesibilidad 100, buenas prácticas 100 · Móvil: rendimiento 97 |
-| JavaScript inicial | ~141 KB comprimido; el reparto por rutas llega en la Fase 6 |
+| JavaScript inicial | ~142 KB comprimido; el panel va en un archivo aparte (~8 KB) que solo se descarga en `/admin` |
 
 ## Estructura
 
